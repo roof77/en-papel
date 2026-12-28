@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" data-base="/en-papel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En papel</title>
+<meta name="description" content="Los libros, cómics y manga que hay en casa">
+<meta property="og:title" content="En papel">
+<meta property="og:description" content="Los libros, cómics y manga que hay en casa">
+<link rel="canonical" href="https://roof77.github.io/en-papel/">
+<script>(function(d){var m;try{m=localStorage.getItem('enpapel-modo')}catch(e){}d.dataset.modo=m==='claro'||m==='oscuro'?m:matchMedia('(prefers-color-scheme:dark)').matches?'oscuro':'claro'})(document.documentElement)</script>
+<link rel="preload" href="/en-papel/recursos/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/en-papel/recursos/metro.css?v=87b5b878">
+<link rel="icon" href="/en-papel/recursos/icono.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="En papel" href="/en-papel/rss.xml">
+<script src="/en-papel/recursos/sitio.js?v=87b5b878" defer></script><script src="/en-papel/recursos/filtros.js?v=87b5b878" defer></script><script src="/en-papel/recursos/portada.js?v=87b5b878" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="plano"><svg viewBox="0 0 1300 196" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none" stroke-width="15" stroke-linejoin="round"><path stroke="#e4002b" d="M-10 98H620L700 30H1310"/><path stroke="#0072ce" d="M-10 122H640L720 170H980L1080 70H1310"/><path stroke="#ffc72c" d="M-10 74H590L640 10V-10M800-10V210"/><path stroke="#00843d" d="M560 210L760 98H1310"/><path stroke="#d6007f" d="M900-10L1090 170H1310"/><path stroke="#ff6a13" d="M-10 146H610L690 210"/><g fill="var(--bg)" stroke="var(--ink)" stroke-width="7"><circle cx="800" cy="30" r="15"/><circle cx="800" cy="98" r="15"/><circle cx="800" cy="170" r="15"/><circle cx="942" cy="30" r="13"/><circle cx="1014" cy="98" r="15"/><circle cx="1160" cy="70" r="13"/><circle cx="1240" cy="170" r="13"/><circle cx="1240" cy="30" r="13"/></g></svg><div class="w"><h1><a href="/en-papel/">En papel</a></h1>
+<button type="button" class="modo" id="modo" hidden></button></div></header>
+<div class="w sub"><p>Los libros, cómics y manga que hay en casa</p><nav class="menu" aria-label="Índices"><a href="/en-papel/autores/">Autores</a><a href="/en-papel/editoriales/">Editoriales</a><a href="/en-papel/generos/">Géneros</a></nav></div>
+<main class="w" id="contenido" data-datos="/en-papel/datos/libros.json?v=19684444">
+<noscript><p class="nada">Para filtrar los libros hace falta JavaScript. También están en los índices de <a href="/en-papel/autores/">autores</a>.</p></noscript>
+<div id="portada" hidden>
+<div class="filtros"><div class="fila"><label class="campo">Buscar<input id="f-q" type="search" placeholder="Título, autor, serie o editorial" autocomplete="off"></label>
+<button type="button" class="bmas" id="bmas" aria-expanded="false">Filtros</button>
+<label class="campo mas">Tipo<select data-k="tipo"><option value="">Todos</option><option value="libro">Libros</option><option value="comic">Cómics</option><option value="manga">Manga</option></select></label><label class="campo mas">Autor<select data-k="autor"><option value="">Todos</option></select></label><label class="campo mas">Editorial<select data-k="editorial"><option value="">Todas</option></select></label><label class="campo mas">Dueño<select data-k="dueno"><option value="">De los dos</option><option value="mapache">Mapache</option><option value="gaviota">Gaviota</option></select></label><label class="campo mas">Lectura<select data-k="lectura"><option value="">Todo</option><option value="mapache">Leído por Mapache</option><option value="gaviota">Leído por Gaviota</option><option value="los-dos">Leído por los dos</option><option value="nadie">Sin leer por nadie</option><option value="pendiente-mapache">Pendiente para Mapache</option><option value="pendiente-gaviota">Pendiente para Gaviota</option></select></label><label class="campo mas">Idioma<select data-k="idioma"><option value="">Todos</option></select></label><label class="campo mas">Ordenar<select data-k="orden"><option value="">Por título</option><option value="autor">Por autor</option><option value="anno">Por año</option><option value="ultimos">Últimos añadidos</option></select></label></div>
+<div class="mas"><div class="gsel" id="gsel"></div><div class="gen" id="gtop" role="group" aria-label="Géneros con más libros"></div>
+<div class="gbus"><input id="f-gq" type="search" aria-label="Buscar un género" placeholder="Buscar un género" autocomplete="off">
+<button type="button" id="gtodos" aria-controls="glista" aria-expanded="false">Ver todos</button></div>
+<div class="glista" id="glista" role="group" aria-label="Todos los géneros" hidden></div></div>
+<div class="mas final"><div class="modog"><span id="tmodo"></span><div class="seg" role="group" aria-label="Cómo combinar los géneros">
+<button type="button" data-modog="">Cualquiera</button><button type="button" data-modog="todos">Todos</button></div></div>
+<label class="tick"><input type="checkbox" data-k="ocultar">Ocultar los que ya no están</label></div></div>
+<div class="estado"><span id="cuenta" aria-live="polite"></span><button type="button" id="quitar" hidden>Quitar filtros</button></div>
+<div id="res"></div></div>
+<p class="nada" id="fallo" hidden>No se han podido cargar los libros. Vuelve a abrir la página.</p></main>
+<footer class="pie"><div class="w"><span>En papel</span><a href="/en-papel/rss.xml">RSS</a></div></footer>
+</body>
+</html>
