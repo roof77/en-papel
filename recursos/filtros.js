@@ -1,7 +1,7 @@
 /* Qué libros salen con cada filtro. No toca la página, para poder probarlo aparte. */
 var Filtros=(function(){
 'use strict';
-var CAMPOS=['q','tipo','autor','editorial','dueno','lectura','idioma','ocultar','orden'],LINEAS=10,PARADAS=18;
+var CAMPOS=['q','tipo','autor','editorial','dueno','lectura','idioma','ocultar','orden'],FRANJA=10,POCOS=100,FRANJA_POCOS=3,EN_FRANJA=18;
 var norm=function(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
 var cmp=typeof Intl==='undefined'?function(a,b){return a<b?-1:a>b?1:0}:new Intl.Collator('es',{numeric:true,sensitivity:'base'}).compare;
 var sinArticulo=function(s){return norm(s).replace(/^[^a-z0-9]+/,'').replace(/^(el|la|los|las|the) /,'').replace(/^[^a-z0-9]+/,'')||norm(s)};
@@ -74,18 +74,19 @@ function ordenar(libros,orden){
   return fx-fy||(fx?0:typeof x==='number'?x-y:cmp(x,y))||cmp(a.porTitulo,b.porTitulo)||a.n-b.n;
  });
 }
-/* Cómo se reparten en líneas. `total` es lo que se ve al elegir ese género. */
-function lineas(libros,e){
+/* Cómo se reparten en franjas. `total` es lo que se ve al elegir ese género. */
+function franjas(libros,e){
  if(e.generos.length===1||(e.generos.length&&e.todos))return [{generos:e.generos,libros:libros,total:libros.length,entera:true}];
  var cuenta=contar(libros),de=function(g,suyos){return {generos:[g],libros:suyos,total:cuenta.get(g),entera:false}};
  if(e.generos.length)return e.generos.filter(function(g){return cuenta.get(g)}).map(function(g){return de(g,libros.filter(function(b){return b.generos.indexOf(g)>=0}))});
  var grupos=new Map(),otras=[];
  libros.forEach(function(b){if(b.generos.length){if(!grupos.has(b.generos[0]))grupos.set(b.generos[0],[]);grupos.get(b.generos[0]).push(b)}});
- var primeros=Array.from(grupos.keys()).sort(function(a,b){return grupos.get(b).length-grupos.get(a).length||cmp(a,b)}).slice(0,LINEAS);
+ var primeros=Array.from(grupos.keys()).sort(function(a,b){return grupos.get(b).length-grupos.get(a).length||cmp(a,b)})
+  .filter(function(g){return grupos.get(g).length>=(libros.length>POCOS?FRANJA:FRANJA_POCOS)});
  otras=libros.filter(function(b){return !b.generos.length||primeros.indexOf(b.generos[0])<0});
  var filas=primeros.map(function(g){return de(g,grupos.get(g))});
  if(otras.length)filas.push({generos:[],libros:otras,total:otras.length,entera:false});
  return filas;
 }
-return {preparar:preparar,leer:leer,escribir:escribir,cuantos:cuantos,elegir:elegir,lineas:lineas,contar:contar,norm:norm,cmp:cmp,PARADAS:PARADAS};
+return {preparar:preparar,leer:leer,escribir:escribir,cuantos:cuantos,elegir:elegir,franjas:franjas,contar:contar,norm:norm,cmp:cmp,EN_FRANJA:EN_FRANJA};
 })();
